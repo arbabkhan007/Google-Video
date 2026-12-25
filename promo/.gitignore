@@ -1,0 +1,11 @@
+# Render scratch (parts, mix stems, previews, QA grabs)
+build/
+
+# Deliverable media and generated stills stay out of git (repo convention:
+# root .gitignore already drops *.mp4 / *.jpg / *.png). They live in the
+# working folder -- rebuild them with tools/build_all.sh.
+*.mp4
+poster.jpg
+assets/*.jpg
+assets/vo_scene*.mp3
+assets/vo_processed/
