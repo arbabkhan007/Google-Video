@@ -6,9 +6,9 @@ Inter-House Cricket Tournament 2026.
 **Deliverable:** [`The_Educators_Abdali_Campus_Cricket_2026_Promo.mp4`](The_Educators_Abdali_Campus_Cricket_2026_Promo.mp4)
 — H.264 High, 1920×1080, 30 fps, AAC 320 kb/s 48 kHz stereo, exactly 60.000 s, 43 MB.
 
-> Media files here (`*.mp4`, `poster.jpg`, `assets/*.jpg`, VO takes) are
-> git-ignored, following this repo's root `.gitignore`. They exist in the working
-> folder and can be regenerated with `tools/build_all.sh`.
+> The master, poster, source stills and voice-over takes are force-added past the
+> root repo's `*.mp4` / `*.jpg` ignore rules so the finished spot travels with the
+> branch. Only `build/` is scratch and can be regenerated with `tools/build_all.sh`.
 
 ![poster](poster.jpg)
 

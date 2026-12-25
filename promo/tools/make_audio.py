@@ -571,16 +571,29 @@ def scene_at(t: float) -> str:
 
 
 # ------------------------------------------------------------------- the mix -
-VO_CUES = [
-    ("vo1a", 0.30, 1.33),
-    ("vo1b", 4.10, 1.33),
-    ("vo2", 9.80, 1.33),
-    ("vo3", 14.35, 1.30),
-    ("vo4", 24.40, 1.30),
-    ("vo5", 34.40, 1.30),
-    ("vo6", 44.40, 1.30),
-    ("vo7", 53.35, 1.30),
+# (clip, start, latest acceptable end) -- tempo is derived so every line lands
+# inside its scene, whatever the length of the generated take.
+VO_SLOTS = [
+    ("vo1a", 0.30, 3.85),
+    ("vo1b", 3.98, 9.10),
+    ("vo2", 9.20, 14.00),
+    ("vo3", 14.40, 23.70),
+    ("vo4", 24.40, 33.50),
+    ("vo5", 34.40, 43.50),
+    ("vo6", 44.40, 52.60),
+    ("vo7", 53.30, 59.30),
 ]
+
+
+def vo_cues(manifest: dict) -> list[tuple[str, float, float]]:
+    cues = []
+    for name, start, latest_end in VO_SLOTS:
+        dur = float(manifest.get(name, 0.0))
+        if dur <= 0:
+            continue
+        tempo = min(1.5, max(1.0, dur / max(latest_end - start, 0.2)))
+        cues.append((name, start, round(tempo, 3)))
+    return cues
 
 
 def load_vo(name: str, tempo: float) -> np.ndarray:
@@ -613,7 +626,8 @@ def main() -> int:
     vo = np.zeros((len(music.data), 2))
     vo_env = np.zeros(len(music.data))
     report = {}
-    for name, start, tempo in VO_CUES:
+    cues = vo_cues(json.loads((VO_DIR / "manifest.json").read_text()))
+    for name, start, tempo in cues:
         sig_vo = load_vo(name, tempo)
         i = int(start * SR)
         n = min(len(sig_vo), len(vo) - i)
